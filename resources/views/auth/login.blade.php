@@ -13,6 +13,7 @@
     @php
         $loginAction = \Illuminate\Support\Facades\Route::has('login.store') ? route('login.store') : url('/login');
         $errorBag = $errors ?? new \Illuminate\Support\ViewErrorBag;
+        $hasAuthError = $errorBag->any() || session()->has('error');
     @endphp
 
     <div class="grid min-h-screen grid-cols-1 lg:grid-cols-2">
@@ -23,16 +24,16 @@
         >
             {{-- Concentric Subtle Rings --}}
             <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-                <div class="absolute -bottom-56 -right-32 flex h-[560px] w-[560px] items-center justify-center rounded-full border border-white/[0.08]">
-                    <div class="flex h-[420px] w-[420px] items-center justify-center rounded-full border border-white/[0.11] bg-white/[0.03]">
-                        <div class="h-[270px] w-[270px] rounded-full border border-white/[0.10] bg-white/[0.02]"></div>
+                <div class="login-ring-outer absolute -bottom-56 -right-32 flex h-[560px] w-[560px] items-center justify-center rounded-full border border-white/[0.08]">
+                    <div class="login-ring-mid flex h-[420px] w-[420px] items-center justify-center rounded-full border border-white/[0.11] bg-white/[0.03]">
+                        <div class="login-ring-inner h-[270px] w-[270px] rounded-full border border-white/[0.10] bg-white/[0.02]"></div>
                     </div>
                 </div>
             </div>
 
             {{-- Top Brand Lockup --}}
-            <div class="relative z-10 flex items-center gap-3.5">
-                <span class="brand-mark-gradient flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold text-white">
+            <div class="login-fade-up relative z-10 flex items-center gap-3.5" style="--enter-delay: 50ms;">
+                <span class="brand-mark-gradient login-brand-pulse flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold text-white">
                     H
                 </span>
                 <span class="text-lg font-bold tracking-tight text-white">Helpdesk Kampus</span>
@@ -40,19 +41,19 @@
 
             {{-- Center Hero Copy --}}
             <div class="relative z-10 my-10 lg:my-0">
-                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-300/90">
+                <p class="login-fade-up text-[11px] font-bold uppercase tracking-[0.18em] text-blue-300/90" style="--enter-delay: 110ms;">
                     LAYANAN TI TERPADU
                 </p>
-                <h1 class="mt-4 max-w-[470px] text-3xl font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.75rem] xl:text-[3rem]">
+                <h1 class="login-fade-up mt-4 max-w-[470px] text-3xl font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.75rem] xl:text-[3rem]" style="--enter-delay: 180ms;">
                     Kelola kendala teknologi dengan lebih cepat dan terukur.
                 </h1>
-                <p class="mt-5 max-w-[430px] text-sm leading-relaxed text-blue-100/80 sm:text-[15px]">
+                <p class="login-fade-up mt-5 max-w-[430px] text-sm leading-relaxed text-blue-100/80 sm:text-[15px]" style="--enter-delay: 250ms;">
                     Pantau laporan, tentukan prioritas, dan selesaikan tiket melalui satu ruang kerja yang terorganisasi.
                 </p>
             </div>
 
             {{-- Bottom Footer Stat --}}
-            <div class="relative z-10 flex items-baseline gap-2.5">
+            <div class="login-fade-up relative z-10 flex items-baseline gap-2.5" style="--enter-delay: 320ms;">
                 <span class="text-2xl font-extrabold tracking-tight text-white">24/7</span>
                 <span class="text-[13px] text-blue-100/75">Pencatatan laporan</span>
             </div>
@@ -60,16 +61,25 @@
 
         {{-- Right Login Form Panel --}}
         <main class="flex items-center justify-center bg-[#f8fafc] px-5 py-10 sm:px-8 lg:px-12">
-            <div class="w-full max-w-[440px] rounded-[24px] border border-slate-200/70 bg-white p-7 shadow-[0_24px_60px_-16px_rgba(15,23,42,0.10),0_4px_16px_-4px_rgba(15,23,42,0.04)] sm:p-10">
-                <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1652e8]">
-                    SELAMAT DATANG
-                </p>
-                <h2 class="mt-1.5 text-[26px] font-extrabold tracking-tight text-slate-900">
-                    Masuk ke ruang petugas
-                </h2>
-                <p class="mt-1.5 text-[13.5px] leading-relaxed text-slate-500">
-                    Gunakan akun yang telah diberikan oleh administrator.
-                </p>
+            <div
+                @class([
+                    'w-full max-w-[440px] rounded-[24px] border border-slate-200/70 bg-white p-7 shadow-[0_24px_60px_-16px_rgba(15,23,42,0.10),0_4px_16px_-4px_rgba(15,23,42,0.04)] sm:p-10',
+                    'login-shake' => $hasAuthError,
+                    'login-fade-up' => ! $hasAuthError,
+                ])
+                @if (! $hasAuthError) style="--enter-delay: 100ms;" @endif
+            >
+                <div @class(['login-fade-up' => ! $hasAuthError]) @if (! $hasAuthError) style="--enter-delay: 170ms;" @endif>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1652e8]">
+                        SELAMAT DATANG
+                    </p>
+                    <h2 class="mt-1.5 text-[26px] font-extrabold tracking-tight text-slate-900">
+                        Masuk ke ruang petugas
+                    </h2>
+                    <p class="mt-1.5 text-[13.5px] leading-relaxed text-slate-500">
+                        Gunakan akun yang telah diberikan oleh administrator.
+                    </p>
+                </div>
 
                 @if (session('status'))
                     <div role="status" class="mt-5 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-xs font-medium text-blue-800">
@@ -92,7 +102,7 @@
                     @csrf
 
                     {{-- Email --}}
-                    <div>
+                    <div @class(['login-fade-up' => ! $hasAuthError]) @if (! $hasAuthError) style="--enter-delay: 220ms;" @endif>
                         <label for="email" class="mb-1.5 block text-[13px] font-semibold text-slate-700">
                             Alamat email
                         </label>
@@ -110,7 +120,7 @@
                                 aria-describedby="email-error"
                             @endif
                             @class([
-                                'w-full rounded-xl border px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:bg-white focus:outline-none focus:ring-4',
+                                'w-full rounded-xl border px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition duration-200 focus:-translate-y-px focus:bg-white focus:outline-none focus:ring-4',
                                 'border-rose-400 bg-rose-50/40 focus:border-rose-500 focus:ring-rose-500/15' => $errorBag->has('email'),
                                 'border-slate-200/90 bg-[#eef4ff]/65 focus:border-[#2563eb] focus:ring-blue-500/15' => ! $errorBag->has('email'),
                             ])
@@ -121,7 +131,7 @@
                     </div>
 
                     {{-- Password --}}
-                    <div>
+                    <div @class(['login-fade-up' => ! $hasAuthError]) @if (! $hasAuthError) style="--enter-delay: 270ms;" @endif>
                         <label for="password" class="mb-1.5 block text-[13px] font-semibold text-slate-700">
                             Kata sandi
                         </label>
@@ -137,7 +147,7 @@
                                     aria-describedby="password-error"
                                 @endif
                                 @class([
-                                    'w-full rounded-xl border px-4 py-2.5 pr-11 text-sm text-slate-900 placeholder:text-slate-400 transition focus:bg-white focus:outline-none focus:ring-4',
+                                    'w-full rounded-xl border px-4 py-2.5 pr-11 text-sm text-slate-900 placeholder:text-slate-400 transition duration-200 focus:-translate-y-px focus:bg-white focus:outline-none focus:ring-4',
                                     'border-rose-400 bg-rose-50/40 focus:border-rose-500 focus:ring-rose-500/15' => $errorBag->has('password'),
                                     'border-slate-200/90 bg-[#eef4ff]/65 focus:border-[#2563eb] focus:ring-blue-500/15' => ! $errorBag->has('password'),
                                 ])
@@ -164,7 +174,7 @@
                     </div>
 
                     {{-- Remember Me --}}
-                    <div class="pt-0.5">
+                    <div @class(['pt-0.5', 'login-fade-up' => ! $hasAuthError]) @if (! $hasAuthError) style="--enter-delay: 310ms;" @endif>
                         <label for="remember" class="inline-flex cursor-pointer items-center gap-2.5 text-[13px] text-slate-600 select-none">
                             <input
                                 id="remember"
@@ -179,18 +189,18 @@
                     </div>
 
                     {{-- Submit --}}
-                    <div class="pt-1.5">
+                    <div @class(['pt-1.5', 'login-fade-up' => ! $hasAuthError]) @if (! $hasAuthError) style="--enter-delay: 350ms;" @endif>
                         <button
                             type="submit"
                             data-submit-button
-                            class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1652e8] px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(22,82,232,0.65)] transition hover:bg-[#1244c4] active:bg-[#0f39a6] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-75"
+                            class="login-cta-btn inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1652e8] px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(22,82,232,0.65)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#1244c4] active:translate-y-0 active:scale-[0.99] active:bg-[#0f39a6] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-75"
                         >
                             Masuk ke Dashboard
                         </button>
                     </div>
                 </form>
 
-                <p class="mt-6 text-center text-[11.5px] text-slate-400">
+                <p @class(['mt-6 text-center text-[11.5px] text-slate-400', 'login-fade-up' => ! $hasAuthError]) @if (! $hasAuthError) style="--enter-delay: 390ms;" @endif>
                     Akun demo: admin@kampus.test &middot; password
                 </p>
             </div>

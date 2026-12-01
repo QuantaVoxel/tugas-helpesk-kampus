@@ -56,6 +56,122 @@
     box-shadow: 0 8px 20px -6px rgba(14, 165, 233, 0.48);
 }
 
+@keyframes loginFadeUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes loginRingFloat {
+    0%,
+    100% {
+        opacity: 0.9;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translate3d(-6px, -6px, 0) scale(1.03);
+    }
+}
+
+@keyframes loginBrandGlow {
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: scale(0.96);
+    }
+    50% {
+        opacity: 0.85;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes loginShake {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+    20% {
+        transform: translate3d(-6px, 0, 0);
+    }
+    40% {
+        transform: translate3d(6px, 0, 0);
+    }
+    60% {
+        transform: translate3d(-4px, 0, 0);
+    }
+    80% {
+        transform: translate3d(3px, 0, 0);
+    }
+}
+
+.login-fade-up {
+    animation: loginFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) both;
+}
+
+.login-ring-outer {
+    animation: loginRingFloat 9.5s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+.login-ring-mid {
+    animation: loginRingFloat 8s ease-in-out -2.5s infinite;
+    will-change: transform, opacity;
+}
+
+.login-ring-inner {
+    animation: loginRingFloat 6.5s ease-in-out -4s infinite;
+    will-change: transform, opacity;
+}
+
+.login-brand-pulse {
+    position: relative;
+}
+
+.login-brand-pulse::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 1rem;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.45) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+    animation: loginBrandGlow 5.5s ease-in-out infinite;
+}
+
+.login-shake {
+    animation: loginShake 440ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.login-cta-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.login-cta-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.24) 48%,
+        transparent 72%
+    );
+    transform: translate3d(-125%, 0, 0);
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.login-cta-btn:hover:not(:disabled)::after {
+    transform: translate3d(125%, 0, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -64,5 +180,20 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    .login-fade-up,
+    .login-ring-outer,
+    .login-ring-mid,
+    .login-ring-inner,
+    .login-brand-pulse::after,
+    .login-shake {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .login-cta-btn::after {
+        display: none !important;
     }
 }

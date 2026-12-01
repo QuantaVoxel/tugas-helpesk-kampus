@@ -13,7 +13,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@kampus.test'],
+            ['email' => 'admin@undipa.ac.id'],
             [
                 'name' => 'Administrator Helpdesk',
                 'role_label' => 'Petugas Helpdesk',

@@ -34,6 +34,9 @@ class FrontendComponentsAndViewsTest extends TestCase
         $view->assertSee('name="password"', false);
         $view->assertSee('name="remember"', false);
         $view->assertSee('data-loading-submit="Memproses..."', false);
+        $view->assertSee('login-fade-up', false);
+        $view->assertSee('login-ring-outer', false);
+        $view->assertSee('login-cta-btn', false);
     }
 
     public function test_login_view_displays_inline_validation_errors(): void
@@ -43,6 +46,7 @@ class FrontendComponentsAndViewsTest extends TestCase
 
         $view->assertSee('Email atau kata sandi tidak valid.');
         $view->assertSee('aria-invalid="true"', false);
+        $view->assertSee('login-shake', false);
     }
 
     public function test_app_layout_renders_sidebar_topbar_user_info_and_modal(): void
