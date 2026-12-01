@@ -2,8 +2,67 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../../app/Enums/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-navy-950: #071327;
+    --color-navy-900: #0b1b36;
+    --color-navy-800: #11264a;
+    --color-navy-700: #1a3668;
+
+    --color-brand-50: #eef4ff;
+    --color-brand-100: #dce8ff;
+    --color-brand-200: #b9d1ff;
+    --color-brand-500: #2563eb;
+    --color-brand-600: #1652e8;
+    --color-brand-700: #1244c4;
+
+    --color-surface-canvas: #f4f7fb;
+    --color-surface-card: #ffffff;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        background-color: var(--color-surface-canvas);
+        color: #0f172a;
+    }
+}
+
+.login-hero-bg {
+    background:
+        radial-gradient(circle at 82% 88%, rgba(37, 118, 255, 0.48) 0%, rgba(18, 84, 210, 0.22) 34%, transparent 62%),
+        radial-gradient(circle at 18% 12%, rgba(23, 78, 166, 0.45) 0%, transparent 48%),
+        linear-gradient(145deg, #071734 0%, #0b2658 46%, #1147aa 82%, #1558d6 100%);
+}
+
+.brand-mark-gradient {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.55);
+}
+
+.sidebar-nav-active {
+    background: linear-gradient(90deg, #2563eb 0%, #0ea5e9 100%);
+    box-shadow: 0 8px 20px -6px rgba(14, 165, 233, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
